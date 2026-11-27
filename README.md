@@ -30,3 +30,7 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Preview berbagi tautan
+
+Atur `VITE_SITE_URL` ke URL publik situs saat build (contoh: `VITE_SITE_URL=https://bible-study.example.com yarn build`) agar gambar Open Graph memakai URL absolut. Untuk Docker, tambahkan `--build-arg VITE_SITE_URL=https://bible-study.example.com` pada perintah build.

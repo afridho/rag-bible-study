@@ -10,6 +10,7 @@ export default defineConfig(({ mode }) => {
     // loads ALL vars (not just VITE_-prefixed ones).
     const env = loadEnv(mode, process.cwd(), "");
     const apiUrl = env.API_URL || "http://localhost:3300";
+    const siteUrl = env.VITE_SITE_URL;
 
     // Forward the shared secret to the backend so its host-secret guard accepts
     // dev-proxied requests, mirroring what server.cjs does in production.
@@ -18,7 +19,22 @@ export default defineConfig(({ mode }) => {
         : undefined;
 
     return {
-        plugins: [react(), tailwindcss()],
+        plugins: [
+            react(),
+            tailwindcss(),
+            {
+                name: "social-preview-image",
+                transformIndexHtml(html) {
+                    if (!siteUrl) return html;
+
+                    const imageUrl = new URL("/logo.png", siteUrl).href;
+                    return html.replace(
+                        'property="og:image" content="/logo.png"',
+                        `property="og:image" content="${imageUrl}"`,
+                    );
+                },
+            },
+        ],
         resolve: {
             alias: {
                 "@": path.resolve(import.meta.dirname, "./src"),

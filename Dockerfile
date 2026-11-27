@@ -17,6 +17,7 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
+ARG VITE_SITE_URL
 RUN yarn build
 
 # Stage 3: Production server
